@@ -1,10 +1,13 @@
 import javax.swing.*;
+import java.awt.*;
 
 public class MainWindow {
     
     private JFrame window;
+    public String typeOfOperation = "null";
 
     public MainWindow() {
+
 
         window = new JFrame();
         window.setTitle("Hexadecimal Converter");
@@ -13,19 +16,32 @@ public class MainWindow {
         window.setResizable(false);
         window.setLocationRelativeTo(null);
 
-        JPanel panel = new JPanel();
+        JPanel mainPanel = new JPanel();
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new GridBagLayout());
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+
+
         JButton binary = new JButton("Binary");
         JButton decimal = new JButton("Decimal");
-        JLabel title = new JLabel("Hexadecimal Converter");
 
-        binary.addActionListener(e -> System.out.println("Converting from Binary!"));
-        decimal.addActionListener(e -> System.out.println("Converting from Decimal!"));
-    
+        binary.addActionListener(e -> {
+            typeOfOperation = "binary";
+            System.out.println("Converting from Binary");
+            System.out.println(typeOfOperation);
+        });
+            
+        decimal.addActionListener(e -> {
+            typeOfOperation = "decimal";
+            System.out.println("Converting from demical");
+            System.out.println(typeOfOperation);
+        });
 
-        panel.add(binary);
-        panel.add(decimal);
-        panel.add(title);
-        window.add(panel);
+
+        buttonPanel.add(binary);
+        buttonPanel.add(decimal);
+        mainPanel.add(buttonPanel);
+        window.add(mainPanel);
     }
 
     public void show() {
