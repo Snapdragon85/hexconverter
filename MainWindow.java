@@ -18,29 +18,43 @@ public class MainWindow {
 
         JPanel mainPanel = new JPanel();
         JPanel buttonPanel = new JPanel();
+        JPanel convertPanel = new JPanel();
+        JPanel userPanel = new JPanel();
+        userPanel.setLayout(new GridBagLayout());
         buttonPanel.setLayout(new GridBagLayout());
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-
+        convertPanel.setLayout(new GridBagLayout());
+        
 
         JButton binary = new JButton("Binary");
         JButton decimal = new JButton("Decimal");
+        JButton convert = new JButton("Convert");
+        JTextField input = new JTextField(20);
 
         binary.addActionListener(e -> {
             typeOfOperation = "binary";
-            System.out.println("Converting from Binary");
             System.out.println(typeOfOperation);
         });
             
         decimal.addActionListener(e -> {
             typeOfOperation = "decimal";
-            System.out.println("Converting from demical");
             System.out.println(typeOfOperation);
+        });
+
+        convert.addActionListener(e -> {
+            System.out.println("Converting from " + typeOfOperation + "!");
+            String userInput = input.getText();
+            JOptionPane.showMessageDialog(window, "You Entered: " + userInput);
         });
 
 
         buttonPanel.add(binary);
         buttonPanel.add(decimal);
+        convertPanel.add(convert);
+        userPanel.add(input);
+        mainPanel.add(userPanel);
         mainPanel.add(buttonPanel);
+        mainPanel.add(convertPanel);
         window.add(mainPanel);
     }
 
