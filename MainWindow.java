@@ -4,7 +4,8 @@ import java.awt.*;
 public class MainWindow {
     
     private JFrame window;
-    public String typeOfOperation = "null";
+    public String typeOfOperation = "decimal";
+    public String endingOperation = "decimal";
 
     public MainWindow() {
 
@@ -16,20 +17,43 @@ public class MainWindow {
         window.setResizable(false);
         window.setLocationRelativeTo(null);
 
+        ImageIcon image = new ImageIcon("logo.png");
+        window.setIconImage(image.getImage());
+
         JPanel mainPanel = new JPanel();
         JPanel buttonPanel = new JPanel();
+        JPanel buttonOutPanel = new JPanel();
         JPanel convertPanel = new JPanel();
         JPanel userPanel = new JPanel();
+        JPanel heading = new JPanel();
+        JPanel version = new JPanel();
+        JPanel output = new JPanel();
+
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         userPanel.setLayout(new GridBagLayout());
         buttonPanel.setLayout(new GridBagLayout());
-        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+        buttonOutPanel.setLayout(new GridBagLayout());
         convertPanel.setLayout(new GridBagLayout());
+        heading.setLayout(new GridBagLayout());
+        version.setLayout(new GridBagLayout());
+        output.setLayout(new GridBagLayout());
         
 
         JButton binary = new JButton("Binary");
         JButton decimal = new JButton("Decimal");
+        JButton hexadecimal = new JButton("Hexadecimal");
+
+        JButton binaryOut = new JButton("Binary");
+        JButton decimalOut = new JButton("Decimal");
+        JButton hexadecimalOut = new JButton("Hexadecimal");
+
         JButton convert = new JButton("Convert");
         JTextField input = new JTextField(20);
+
+        JLabel header = new JLabel("Hexadecimal Converter by SnapDragon85");
+        JLabel versionText = new JLabel("version: beta");
+
+        JLabel outputText = new JLabel("");
 
         binary.addActionListener(e -> {
             typeOfOperation = "binary";
@@ -41,20 +65,62 @@ public class MainWindow {
             System.out.println(typeOfOperation);
         });
 
+        hexadecimal.addActionListener(e -> {
+            typeOfOperation = "hexadecimal";
+            System.out.println(typeOfOperation);
+        });
+
+
+        binaryOut.addActionListener(e -> {
+            endingOperation = "binary";
+            System.out.println(endingOperation);
+        });
+            
+        decimalOut.addActionListener(e -> {
+            endingOperation = "decimal";
+            System.out.println(endingOperation);
+        });
+
+        hexadecimalOut.addActionListener(e -> {
+            endingOperation = "hexadecimal";
+            System.out.println(endingOperation);
+        });
+
+
         convert.addActionListener(e -> {
-            System.out.println("Converting from " + typeOfOperation + "!");
             String userInput = input.getText();
-            JOptionPane.showMessageDialog(window, "You Entered: " + userInput);
+            System.out.println("Converting " + typeOfOperation + " to " + endingOperation + "!");
+            //outputText.setText(userInput);
+            if (typeOfOperation == "decimal" && endingOperation == "decimal") {
+                outputText.setText(userInput);
+            }
+            if (typeOfOperation == "decimal" && endingOperation == "binary") {
+                String binaryAnswer;
+                int decimalInput = Integer.parseInt(userInput);
+                binaryAnswer = Integer.toBinaryString(decimalInput);
+                outputText.setText(binaryAnswer);
+            }
         });
 
 
         buttonPanel.add(binary);
         buttonPanel.add(decimal);
+        buttonPanel.add(hexadecimal);
+        buttonOutPanel.add(binaryOut);
+        buttonOutPanel.add(decimalOut);
+        buttonOutPanel.add(hexadecimalOut);
         convertPanel.add(convert);
         userPanel.add(input);
+        heading.add(header);
+        version.add(versionText);
+        output.add(outputText);
+        mainPanel.add(heading);
+        mainPanel.add(version);
         mainPanel.add(userPanel);
         mainPanel.add(buttonPanel);
+        mainPanel.add(buttonOutPanel);
         mainPanel.add(convertPanel);
+        mainPanel.add(output);
         window.add(mainPanel);
     }
 
