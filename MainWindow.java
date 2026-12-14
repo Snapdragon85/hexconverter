@@ -99,7 +99,23 @@ public class MainWindow {
                 int decimalInput = Integer.parseInt(userInput);
                 binaryAnswer = Integer.toBinaryString(decimalInput);
                 outputText.setText(binaryAnswer);
+            } else if (typeOfOperation == "decimal" && endingOperation == "hexadecimal") {
+                String hexAnswer;
+                int decimalInput = Integer.parseInt(userInput);
+                hexAnswer = Integer.toHexString(decimalInput);
+                outputText.setText(hexAnswer);
+            } else if (typeOfOperation == "binary" && endingOperation == "binary") {
+                outputText.setText(userInput);
+            } else if (typeOfOperation == "binary" && endingOperation == "decimal") {
+                int binaryAnswer;
+                String stringBinary;
+                binaryAnswer = Integer.parseInt(userInput, 2);
+                stringBinary = Integer.toString(binaryAnswer);
+                outputText.setText(stringBinary);
+            } else if (typeOfOperation == "binary" && endingOperation == "decimal") {
+                
             }
+            
         });
 
 
