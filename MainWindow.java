@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.datatransfer.StringSelection;
 
 public class MainWindow {
     
@@ -28,6 +29,7 @@ public class MainWindow {
         JPanel heading = new JPanel();
         JPanel version = new JPanel();
         JPanel output = new JPanel();
+        JPanel copy = new JPanel();
 
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         userPanel.setLayout(new GridBagLayout());
@@ -37,6 +39,7 @@ public class MainWindow {
         heading.setLayout(new GridBagLayout());
         version.setLayout(new GridBagLayout());
         output.setLayout(new GridBagLayout());
+        copy.setLayout(new GridBagLayout());
         
 
         JButton binary = new JButton("Binary");
@@ -49,6 +52,8 @@ public class MainWindow {
 
         JButton convert = new JButton("Convert");
         JTextField input = new JTextField(20);
+
+        JButton copyButton = new JButton("Copy");
 
         JLabel header = new JLabel("Hexadecimal Converter by SnapDragon85");
         JLabel versionText = new JLabel("version: beta");
@@ -126,6 +131,12 @@ public class MainWindow {
                 decimalAnswer = Integer.parseInt(userInput, 16);
                 stringHex = Integer.toString(decimalAnswer);
                 outputText.setText(stringHex);
+            } else if (typeOfOperation == "hexadecimal" && endingOperation == "binary") {
+                int hexAnswer;
+                String stringBinary;
+                hexAnswer = Integer.parseInt(userInput, 16);
+                stringBinary = Integer.toBinaryString(hexAnswer);
+                outputText.setText(stringBinary);
             }
             
         });
