@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.datatransfer.StringSelection;
 
+
 public class MainWindow {
     
     private JFrame window;
@@ -141,6 +142,12 @@ public class MainWindow {
             
         });
 
+        copyButton.addActionListener(e -> {
+            StringSelection selection = new StringSelection(outputText.getText());
+            Toolkit.getDefaultToolkit().getSystemClipboard().setContents(selection, null);
+            copyButton.setText("Copied!");
+        });
+
 
         buttonPanel.add(binary);
         buttonPanel.add(decimal);
@@ -153,6 +160,7 @@ public class MainWindow {
         heading.add(header);
         version.add(versionText);
         output.add(outputText);
+        copy.add(copyButton);
         mainPanel.add(heading);
         mainPanel.add(version);
         mainPanel.add(userPanel);
@@ -160,6 +168,7 @@ public class MainWindow {
         mainPanel.add(buttonOutPanel);
         mainPanel.add(convertPanel);
         mainPanel.add(output);
+        mainPanel.add(copy);
         window.add(mainPanel);
     }
 
