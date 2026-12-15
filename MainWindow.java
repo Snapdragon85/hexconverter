@@ -118,6 +118,14 @@ public class MainWindow {
                 hexAnswer = Integer.parseInt(userInput, 2);
                 stringBinary = Integer.toHexString(hexAnswer);
                 outputText.setText(stringBinary);
+            } else if (typeOfOperation == "hexadecimal" && endingOperation == "hexadecimal") {
+                outputText.setText(userInput);
+            } else if (typeOfOperation == "hexadecimal" && endingOperation == "decimal") {
+                int decimalAnswer;
+                String stringHex;
+                decimalAnswer = Integer.parseInt(userInput, 16);
+                stringHex = Integer.toString(decimalAnswer);
+                outputText.setText(stringHex);
             }
             
         });
