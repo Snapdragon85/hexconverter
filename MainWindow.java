@@ -22,15 +22,15 @@ public class MainWindow {
         ImageIcon image = new ImageIcon("logo.png");
         window.setIconImage(image.getImage());
 
-        JPanel mainPanel = new JPanel();
-        JPanel buttonPanel = new JPanel();
-        JPanel buttonOutPanel = new JPanel();
-        JPanel convertPanel = new JPanel();
-        JPanel userPanel = new JPanel();
-        JPanel heading = new JPanel();
-        JPanel version = new JPanel();
-        JPanel output = new JPanel();
-        JPanel copy = new JPanel();
+        JPanel mainPanel = new JPanel(); //the main panel everything is in
+        JPanel buttonPanel = new JPanel(); //starting conversion buttons
+        JPanel buttonOutPanel = new JPanel(); //ending conversion buttons
+        JPanel convertPanel = new JPanel(); //convert button
+        JPanel userPanel = new JPanel(); //user input text entry
+        JPanel heading = new JPanel(); //heading JLabel panel
+        JPanel version = new JPanel(); //version next to heading JLabel
+        JPanel output = new JPanel(); //output answer
+        JPanel copy = new JPanel(); //copy to clipboard button
 
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         userPanel.setLayout(new GridBagLayout());
@@ -42,11 +42,12 @@ public class MainWindow {
         output.setLayout(new GridBagLayout());
         copy.setLayout(new GridBagLayout());
         
-
+        //starting operation
         JButton binary = new JButton("Binary");
         JButton decimal = new JButton("Decimal");
         JButton hexadecimal = new JButton("Hexadecimal");
 
+        //converting to
         JButton binaryOut = new JButton("Binary");
         JButton decimalOut = new JButton("Decimal");
         JButton hexadecimalOut = new JButton("Hexadecimal");
@@ -56,11 +57,13 @@ public class MainWindow {
 
         JButton copyButton = new JButton("Copy");
 
+        //title
         JLabel header = new JLabel("Hexadecimal Converter by SnapDragon85");
-        JLabel versionText = new JLabel("version: beta");
+        JLabel versionText = new JLabel("version: 1.0");
 
         JLabel outputText = new JLabel("");
 
+        //starting operation buttons
         binary.addActionListener(e -> {
             typeOfOperation = "binary";
             System.out.println(typeOfOperation);
@@ -76,7 +79,7 @@ public class MainWindow {
             System.out.println(typeOfOperation);
         });
 
-
+        //ending operation buttons
         binaryOut.addActionListener(e -> {
             endingOperation = "binary";
             System.out.println(endingOperation);
@@ -93,50 +96,50 @@ public class MainWindow {
         });
 
 
+        //all the conversion math
         convert.addActionListener(e -> {
             String userInput = input.getText();
             System.out.println("Converting " + typeOfOperation + " to " + endingOperation + "!");
-            //outputText.setText(userInput);
             if (typeOfOperation == "decimal" && endingOperation == "decimal") {
                 outputText.setText(userInput);
             }
             if (typeOfOperation == "decimal" && endingOperation == "binary") {
                 String binaryAnswer;
-                int decimalInput = Integer.parseInt(userInput);
-                binaryAnswer = Integer.toBinaryString(decimalInput);
+                int decimalInput = Integer.parseInt(userInput); //turns decimal string to int
+                binaryAnswer = Integer.toBinaryString(decimalInput); //turns int to binary
                 outputText.setText(binaryAnswer);
             } else if (typeOfOperation == "decimal" && endingOperation == "hexadecimal") {
                 String hexAnswer;
-                int decimalInput = Integer.parseInt(userInput);
-                hexAnswer = Integer.toHexString(decimalInput);
+                int decimalInput = Integer.parseInt(userInput); //turns decimal to int
+                hexAnswer = Integer.toHexString(decimalInput); //turns int to hex
                 outputText.setText(hexAnswer);
             } else if (typeOfOperation == "binary" && endingOperation == "binary") {
                 outputText.setText(userInput);
             } else if (typeOfOperation == "binary" && endingOperation == "decimal") {
                 int decimalAnswer;
                 String stringBinary;
-                decimalAnswer = Integer.parseInt(userInput, 2);
-                stringBinary = Integer.toString(decimalAnswer);
+                decimalAnswer = Integer.parseInt(userInput, 2); //turns binary input string into binary int
+                stringBinary = Integer.toString(decimalAnswer); //turns binary int to decimal string
                 outputText.setText(stringBinary);
             } else if (typeOfOperation == "binary" && endingOperation == "hexadecimal") {
                 int hexAnswer;
                 String stringBinary;
-                hexAnswer = Integer.parseInt(userInput, 2);
-                stringBinary = Integer.toHexString(hexAnswer);
+                hexAnswer = Integer.parseInt(userInput, 2); //turns binary input string into binary int
+                stringBinary = Integer.toHexString(hexAnswer); //turns binary int to hex string
                 outputText.setText(stringBinary);
             } else if (typeOfOperation == "hexadecimal" && endingOperation == "hexadecimal") {
                 outputText.setText(userInput);
             } else if (typeOfOperation == "hexadecimal" && endingOperation == "decimal") {
                 int decimalAnswer;
                 String stringHex;
-                decimalAnswer = Integer.parseInt(userInput, 16);
-                stringHex = Integer.toString(decimalAnswer);
+                decimalAnswer = Integer.parseInt(userInput, 16); // turns hex input string into hex int
+                stringHex = Integer.toString(decimalAnswer); // turns hex int into decimal string
                 outputText.setText(stringHex);
             } else if (typeOfOperation == "hexadecimal" && endingOperation == "binary") {
                 int hexAnswer;
                 String stringBinary;
-                hexAnswer = Integer.parseInt(userInput, 16);
-                stringBinary = Integer.toBinaryString(hexAnswer);
+                hexAnswer = Integer.parseInt(userInput, 16); //turns hex input string into hex int
+                stringBinary = Integer.toBinaryString(hexAnswer); //turns hex int into binary string
                 outputText.setText(stringBinary);
             }
             
@@ -144,23 +147,29 @@ public class MainWindow {
 
         copyButton.addActionListener(e -> {
             StringSelection selection = new StringSelection(outputText.getText());
-            Toolkit.getDefaultToolkit().getSystemClipboard().setContents(selection, null);
+            Toolkit.getDefaultToolkit().getSystemClipboard().setContents(selection, null); //copies outputText to clipboard
             copyButton.setText("Copied!");
         });
 
 
+        //all starting buttons
         buttonPanel.add(binary);
         buttonPanel.add(decimal);
         buttonPanel.add(hexadecimal);
+
+        //all ending buttons
         buttonOutPanel.add(binaryOut);
         buttonOutPanel.add(decimalOut);
         buttonOutPanel.add(hexadecimalOut);
-        convertPanel.add(convert);
-        userPanel.add(input);
-        heading.add(header);
-        version.add(versionText);
-        output.add(outputText);
-        copy.add(copyButton);
+
+        convertPanel.add(convert); //convert button
+        userPanel.add(input); //user input
+        heading.add(header); //heading
+        version.add(versionText); //version next to heading
+        output.add(outputText); //output
+        copy.add(copyButton); //clipboard
+
+        //everything into one main panel
         mainPanel.add(heading);
         mainPanel.add(version);
         mainPanel.add(userPanel);
@@ -169,10 +178,12 @@ public class MainWindow {
         mainPanel.add(convertPanel);
         mainPanel.add(output);
         mainPanel.add(copy);
+
+        //add the main panel
         window.add(mainPanel);
     }
 
     public void show() {
-        window.setVisible(true);
+        window.setVisible(true); //show the window
     }
 }
