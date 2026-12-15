@@ -107,13 +107,17 @@ public class MainWindow {
             } else if (typeOfOperation == "binary" && endingOperation == "binary") {
                 outputText.setText(userInput);
             } else if (typeOfOperation == "binary" && endingOperation == "decimal") {
-                int binaryAnswer;
+                int decimalAnswer;
                 String stringBinary;
-                binaryAnswer = Integer.parseInt(userInput, 2);
-                stringBinary = Integer.toString(binaryAnswer);
+                decimalAnswer = Integer.parseInt(userInput, 2);
+                stringBinary = Integer.toString(decimalAnswer);
                 outputText.setText(stringBinary);
-            } else if (typeOfOperation == "binary" && endingOperation == "decimal") {
-                
+            } else if (typeOfOperation == "binary" && endingOperation == "hexadecimal") {
+                int hexAnswer;
+                String stringBinary;
+                hexAnswer = Integer.parseInt(userInput, 2);
+                stringBinary = Integer.toHexString(hexAnswer);
+                outputText.setText(stringBinary);
             }
             
         });
