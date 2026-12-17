@@ -66,7 +66,7 @@ public class MainWindow {
 
         //title
         JLabel header = new JLabel("Hexadecimal Converter by SnapDragon85");
-        JLabel versionText = new JLabel("version: 1.0");
+        JLabel versionText = new JLabel("version: 1.1");
 
         JLabel outputText = new JLabel("");
 
