@@ -16,5 +16,6 @@ I had many problems, like missing semicolons, improper syntax, and non imported 
 
 This might take a few steps, so follow carefully.
 
-1. Download Java at [java.com](https://java.com/download)
-2. Go to the [latest release](https://github.com/Snapdragon85/hexconverter/releases) and download the HexConverter.exe and the hexconverter.jar
+1. Go to the [latest release](https://github.com/Snapdragon85/hexconverter/releases) and download the .zip file
+2. Unzip the file into a folder
+3. Run the .exe file
