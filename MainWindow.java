@@ -108,16 +108,34 @@ public class MainWindow {
         binaryOut.addActionListener(e -> {
             endingOperation = "binary";
             System.out.println(endingOperation);
+            binaryOut.setBackground(Color.BLACK);
+            binaryOut.setForeground(Color.WHITE);
+            decimalOut.setBackground(null);
+            decimalOut.setForeground(Color.BLACK);
+            hexadecimalOut.setBackground(null);
+            hexadecimalOut.setForeground(Color.BLACK);
         });
             
         decimalOut.addActionListener(e -> {
             endingOperation = "decimal";
             System.out.println(endingOperation);
+            binaryOut.setBackground(null);
+            binaryOut.setForeground(Color.BLACK);
+            decimalOut.setBackground(Color.BLACK);
+            decimalOut.setForeground(Color.WHITE);
+            hexadecimalOut.setBackground(null);
+            hexadecimalOut.setForeground(Color.BLACK);
         });
 
         hexadecimalOut.addActionListener(e -> {
             endingOperation = "hexadecimal";
             System.out.println(endingOperation);
+            binaryOut.setBackground(null);
+            binaryOut.setForeground(Color.BLACK);
+            decimalOut.setBackground(null);
+            decimalOut.setForeground(Color.BLACK);
+            hexadecimalOut.setBackground(Color.BLACK);
+            hexadecimalOut.setForeground(Color.WHITE);
         });
 
 
