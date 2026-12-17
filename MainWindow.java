@@ -11,7 +11,6 @@ public class MainWindow {
 
     public MainWindow() {
 
-
         window = new JFrame();
         window.setTitle("Hexadecimal Converter");
         window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -44,18 +43,26 @@ public class MainWindow {
         
         //starting operation
         JButton binary = new JButton("Binary");
+        binary.setFocusPainted(false);
         JButton decimal = new JButton("Decimal");
+        decimal.setFocusPainted(false);
         JButton hexadecimal = new JButton("Hexadecimal");
+        hexadecimal.setFocusPainted(false);
 
         //converting to
         JButton binaryOut = new JButton("Binary");
+        binaryOut.setFocusPainted(false);
         JButton decimalOut = new JButton("Decimal");
+        decimalOut.setFocusPainted(false);
         JButton hexadecimalOut = new JButton("Hexadecimal");
+        hexadecimalOut.setFocusPainted(false);
 
         JButton convert = new JButton("Convert");
+        convert.setFocusPainted(false);
         JTextField input = new JTextField(20);
 
         JButton copyButton = new JButton("Copy");
+        copyButton.setFocusPainted(false);
 
         //title
         JLabel header = new JLabel("Hexadecimal Converter by SnapDragon85");
@@ -67,16 +74,34 @@ public class MainWindow {
         binary.addActionListener(e -> {
             typeOfOperation = "binary";
             System.out.println(typeOfOperation);
+            binary.setBackground(Color.BLACK);
+            binary.setForeground(Color.WHITE);
+            decimal.setBackground(null);
+            decimal.setForeground(Color.BLACK);
+            hexadecimal.setBackground(null);
+            hexadecimal.setForeground(Color.BLACK);
         });
             
         decimal.addActionListener(e -> {
             typeOfOperation = "decimal";
             System.out.println(typeOfOperation);
+            binary.setBackground(null);
+            binary.setForeground(Color.BLACK);
+            decimal.setBackground(Color.BLACK);
+            decimal.setForeground(Color.WHITE);
+            hexadecimal.setBackground(null);
+            hexadecimal.setForeground(Color.BLACK);
         });
 
         hexadecimal.addActionListener(e -> {
             typeOfOperation = "hexadecimal";
             System.out.println(typeOfOperation);
+            binary.setBackground(null);
+            binary.setForeground(Color.BLACK);
+            decimal.setBackground(null);
+            decimal.setForeground(Color.BLACK);
+            hexadecimal.setBackground(Color.BLACK);
+            hexadecimal.setForeground(Color.WHITE);
         });
 
         //ending operation buttons
