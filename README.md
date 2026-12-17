@@ -1,2 +1,20 @@
-# hexconverter
-An Application that can convert binary and decimal to hexidecimal. Used for TinyLogic by Mazell
+<img width="128" height="128" alt="logo" src="https://github.com/user-attachments/assets/baf31c43-6775-4278-ac0e-4a80dd60c9c3" />
+
+# Hexadecimal Converter
+
+This is a project that I've wanted to code for a while. Written in java, it is a converter that converts binary, decimal, and hexadecimal numbers into other variants.
+This was supposed to just be a binary to hex converter when I started, but I decided it would be better if I added the other functions.
+
+## Languages
+This was entirely written in Java 27, like I said earlier.
+
+## The Journey
+Making this took a HOT minute, since I've never coded in Java before. I watched hundreds of tutorials on basic java, creating java GUI, and converting numbers to other base systems like binary.
+I had many problems, like missing semicolons, improper syntax, and non imported libraries.
+
+## How to run
+
+This might take a few steps, so follow carefully.
+
+1. Download Java at [java.com](https://java.com/download)
+2. Go to the [latest release](https://github.com/Snapdragon85/hexconverter/releases) and download the HexConverter.exe and the hexconverter.jar
