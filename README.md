@@ -11,11 +11,17 @@ This was entirely written in Java 27, like I said earlier.
 ## The Journey
 Making this took a HOT minute, since I've never coded in Java before. I watched hundreds of tutorials on basic java, creating java GUI, and converting numbers to other base systems like binary.
 I had many problems, like missing semicolons, improper syntax, and non imported libraries.
+I also experiences loads of problems with turning my .java files into .exe for people to use with ease.
 
 ## How to run
 
-This might take a few steps, so follow carefully.
-
 1. Go to the [latest release](https://github.com/Snapdragon85/hexconverter/releases) and download the .zip file
-2. Unzip the file into a folder
-3. Run the .exe file
+2. Unzip the file into a folder 
+3. Run the HexConverter.exe file
+
+That's it! No java required!
+
+## AI DISCLOSURE
+
+Artificial Intelligence was not used during the making of this project. All of it was my natural stupidity. 
+The only AI that was used was to fix the bug that prevented me from converting a .jar to .exe
